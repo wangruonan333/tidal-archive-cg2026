@@ -1,44 +1,253 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f2f4f1"><title>沉没的街区 · 遗址清理</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
-<body>
-<canvas id="world" aria-label="可交互的三维滨海街区"></canvas>
-<header class="appbar"><button id="home-brand" class="wordmark">沉没的街区<span>冲洗 · 显露 · 重访</span></button><nav><span id="flow-state">尚未开始</span><select id="lighting" aria-label="日照时段"><option value="afternoon">午后</option><option value="noon">晴昼</option><option value="sunset">日落</option></select><button id="preview">复原预览</button><button id="home">全景</button><button id="help-open">玩法说明</button><button id="reset">重开</button></nav></header>
-<main>
-<div class="site-markers" id="site-markers"><button class="site-marker" data-site="0" aria-label="定位钟楼街区"><span>01</span><b>钟楼</b><i></i></button><button class="site-marker" data-site="1" aria-label="定位引水拱廊"><span>02</span><b>拱廊</b><i></i></button><button class="site-marker" data-site="2" aria-label="定位海图馆街区"><span>03</span><b>海图馆</b><i></i></button></div>
-<aside class="right-rail" aria-label="任务与雨量">
-<div class="panel-heading"><h1>街区清理</h1><span><b id="found">00</b> / 03</span></div>
-<div class="memories"><button class="memory selected" data-memory="0" aria-pressed="true"><span class="memory-num">01</span><b>钟楼街区</b><span class="memory-state">0%</span><span class="memory-bar"><i></i></span></button><button class="memory" data-memory="1" aria-pressed="false"><span class="memory-num">02</span><b>引水拱廊</b><span class="memory-state">0%</span><span class="memory-bar"><i></i></span></button><button class="memory" data-memory="2" aria-pressed="false"><span class="memory-num">03</span><b>海图馆街区</b><span class="memory-state">0%</span><span class="memory-bar"><i></i></span></button></div>
-<div class="target-heading"><h2 id="target-name">钟楼街区</h2><button id="locate" class="text-button">定位 ↗</button></div>
-<div class="requirements"><div id="clear-req"><span>泥沙清理</span><b id="clear-value">0%</b></div><div id="water-req"><span>积水深度</span><b id="water-value">0.00</b></div></div>
-<p id="target-tip">冲洗覆盖街道的泥层，让街区重新显露。</p><button id="survey" disabled>清理整区至 97%</button>
-<button id="assist" class="assist-button">连续清理此区</button><div class="rain-control"><div class="rain-heading"><label for="rain">冲洗水量</label><output id="rain-value" for="rain">80</output><button data-rain="0">停水</button></div><input type="range" id="rain" min="0" max="100" step="1" value="80" aria-label="冲洗水量"></div>
-<div class="sim-actions"><button id="play">开始模拟</button><button id="quick-start" class="text-button">开始清理 ↗</button></div>
-<details class="advanced"><summary>更多工具设置</summary><div><label for="brush-size">作用范围</label><select id="brush-size"><option value="0.65">小</option><option value="1" selected>中</option><option value="1.35">大</option></select><button id="flow-toggle" aria-pressed="false">显示流向</button></div></details>
-</aside>
-<div class="scene-note"><p id="instruction">冲洗覆盖街道的泥层，让街区重新显露。</p><span id="feedback">左键旋转 · 右键平移 · 滚轮缩放</span></div>
-<section class="tool-dock" aria-label="地形工具"><button class="tool active" data-tool="view" aria-pressed="true" title="0 · 观察"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>观察</span></button><button class="tool" data-tool="rain" aria-pressed="false" title="1 · 冲洗"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 .5 7H6m1 3-1 3m6-3-1 3m6-3-1 3"/></svg><span>冲洗</span></button><button class="tool" data-tool="channel" aria-pressed="false" title="2 · 清铲"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 3 7 7m-4-4L6 17m-3-1 5 5 4-4-5-5-4 4Z"/></svg><span>清铲</span></button><button class="tool" data-tool="dam" aria-pressed="false" title="3 · 筑堤"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M4 20l5-12h6l5 12M9 8V4h6v4M8 13h8"/></svg><span>筑堤</span></button><button class="tool" data-tool="pump" aria-pressed="false" title="4 · 抽水"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M4 17v4h16v-4"/></svg><span>抽水</span></button><span class="dock-divider"></span><button id="undo" class="undo" disabled title="撤销上一次操作 · Ctrl Z"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-6 6 6 6m-6-6h10a7 7 0 0 1 7 7"/></svg><span>撤销</span></button></section>
-</main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="help" class="help-dialog" aria-labelledby="help-title">
-<div class="help-top"><div><span class="micro">操作说明</span><h2 id="help-title">让一条街，重新出现</h2></div><button id="help-close" class="dialog-close" aria-label="关闭操作说明">×</button></div>
-<div class="help-steps"><div><span>01</span><h3>选一片街区</h3><p>选择右侧街区，镜头会对准对应地标。也可以先点“复原预览”，查看清理后的完整样貌。</p></div><div><span>02</span><h3>冲开泥层</h3><p>选择“冲洗”或“清铲”，按住拖动移除泥层；石板路、台阶与门口会逐渐显露。“连续清理此区”可以自动清淤和排水。</p></div><div><span>03</span><h3>最后收尾</h3><p>清理达到 97%、水深 ≤ 0.10 后，点击“收尾并完成此区”，去除所有余泥。三处完成，即可自由探索整座街区。</p></div></div>
-<div class="manual-tools"><h3>每个工具会做什么</h3><dl><dt><kbd>0</kbd> 观察</dt><dd>左键拖动旋转，右键拖动平移，滚轮缩放。其他工具下按 Alt / Option + 左键，也能旋转。</dd><dt><kbd>1</kbd> 冲洗</dt><dd>向鼠标范围内加水，移除泥层。水量越大，清理越快，积水也越多；0 代表停水。</dd><dt><kbd>2</kbd> 清铲</dt><dd>直接铲走覆盖街道的泥沙，不会挖坏石板地面。适合不想产生积水时使用。</dd><dt><kbd>3</kbd> 筑堤</dt><dd>抬高地面，阻挡或改变水流方向。操作失误可用“撤销”恢复。</dd><dt><kbd>4</kbd> 抽水</dt><dd>抽走作用范围内的积水。先点击“停水”，可加快排水；连续清理会自动切换到抽水。</dd></dl></div>
-<div class="help-notes"><span><kbd>Space</kbd> 开始 / 暂停</span><span><kbd>Ctrl Z</kbd> 撤销最近操作</span><span><kbd>?</kbd> 功能说明</span><span><kbd>Esc</kbd> 关闭弹窗</span></div>
-<p class="help-footnote">进度统计覆盖整片街区，最后收尾会彻底移除该区所有泥沙和积水。已完成的街区受到保护，可通过撤销恢复。复原预览不会消耗进度。刷新页面会重新开始。</p>
-<div class="help-actions"><button id="help-explore">自由探索</button><button id="help-start" class="play-button">定位钟楼，开始清理 ↗</button></div>
-</dialog>
-<dialog class="story-dialog" id="story" aria-labelledby="story-title"><article class="story-card"><button class="story-close dialog-close" id="story-close" aria-label="关闭遗址档案">×</button><span class="micro" id="story-en"></span><div class="story-sigil">潮</div><h2 id="story-title"></h2><div class="story-divider"></div><p id="story-copy"></p><div class="story-foot"><span id="story-note"></span><button id="story-next">前往下一处 ↗</button></div></article></dialog>
-<dialog id="completion" class="completion-dialog" aria-labelledby="completion-title"><span class="micro">街区复原</span><h2 id="completion-title">街道，终于连成了街区。</h2><p id="completion-copy"></p><div><button id="continue">继续自由探索</button><button id="restart-ending" class="play-button">重新开始 ↗</button></div></dialog>
-<div class="loading" id="loading"><span class="loader-ring"></span><p>正在加载遗址…</p></div>
-<noscript><div style="position:fixed;inset:0;z-index:100;background:#081416;color:#dce9dd;padding:4rem">请启用浏览器 JavaScript 后重新打开作品。</div></noscript>
-<script>
-window.addEventListener('error', function(event){
-  var loader=document.getElementById('loading');
-  if(loader&&!loader.classList.contains('done')){
-    loader.textContent='场景未能启动。请用 Edge / Chrome 打开完整的单文件 tidal-archive.html；若仍无法运行，请检查浏览器硬件加速。';
-    var details=document.createElement('small');details.style.cssText='max-width:640px;padding:24px;overflow-wrap:anywhere;color:#99b5a8';details.textContent=event.message||'本地资源加载失败';loader.appendChild(details);
-  }
-});
-</script>
-<script defer src="./app.js"></script>
-</body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f2f4f1" />
+    <title>沉没的街区 · 归航</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="arrival">
+    <canvas id="world" aria-label="可交互的三维滨海街区"></canvas>
+    <section id="cover" aria-label="归航">
+      <div class="mast">TIDAL ARCHIVE　 /　 归航</div>
+      <div class="hero">
+        <i>一座虚构的滨海小镇</i>
+        <h1>沉没的街区</h1>
+        <p>潮水退了，末班船还没回来。<br />沿着钟楼清出一条路，把港口的灯重新点亮。</p>
+        <div><button id="enter">开始清理　↗</button><button id="screen">▶　观看归航　82 秒</button></div>
+        <button id="details">水与玻璃　 /　 26 秒特写　→</button>
+      </div>
+      <footer>计算机图形学作品　　王若楠　 张馨月</footer>
+    </section>
+    <section id="cinema" aria-label="归航放映">
+      <div id="filmbar">
+        <button id="leave">←　退出放映</button><span>归航　 /　 模拟回放</span
+        ><button id="ab" aria-pressed="false">清理前对照</button><button id="inspect">固定机位</button
+        ><button id="lines">泥厚等值线</button>
+      </div>
+      <div class="filmtext">
+        <small id="slate"></small>
+        <h2 id="shot"></h2>
+        <p id="voice"></p>
+      </div>
+      <div id="transport">
+        <button id="playing">暂停</button
+        ><input id="seek" type="range" min="0" max="82" step="0.01" value="0" aria-label="拖动回放时间" /><span
+          id="timecode"
+        ></span>
+      </div>
+    </section>
+    <header class="appbar">
+      <button id="home-brand" class="wordmark">沉没的街区<span>TIDAL ARCHIVE　 /　 归航</span></button>
+      <nav>
+        <button id="movie">▶ 归航</button><button id="chart">泥厚</button><button id="sound">声音关</button
+        ><span id="flow-state">尚未开始</span
+        ><select id="lighting" aria-label="日照时段">
+          <option value="afternoon">午后</option>
+          <option value="noon">晴昼</option>
+          <option value="sunset">日落</option>
+          <option value="blue">蓝调夜景</option></select
+        ><button id="preview">复原预览</button><button id="home">全景</button
+        ><button id="help-open">玩法说明</button><button id="reset">重开</button>
+      </nav>
+    </header>
+    <main>
+      <div class="site-markers" id="site-markers">
+        <button class="site-marker" data-site="0" aria-label="定位钟楼街区">
+          <span>01</span><b>钟楼</b><i></i></button
+        ><button class="site-marker" data-site="1" aria-label="定位引水拱廊">
+          <span>02</span><b>拱廊</b><i></i></button
+        ><button class="site-marker" data-site="2" aria-label="定位海图馆街区">
+          <span>03</span><b>海图馆</b><i></i>
+        </button>
+      </div>
+      <aside class="right-rail" aria-label="任务与雨量">
+        <div class="panel-heading">
+          <h1>街区清理</h1>
+          <span><b id="found">00</b> / 03</span>
+        </div>
+        <div class="memories">
+          <button class="memory selected" data-memory="0" aria-pressed="true">
+            <span class="memory-num">01</span><b>钟楼街区</b><span class="memory-state">0%</span
+            ><span class="memory-bar"><i></i></span></button
+          ><button class="memory" data-memory="1" aria-pressed="false">
+            <span class="memory-num">02</span><b>引水拱廊</b><span class="memory-state">0%</span
+            ><span class="memory-bar"><i></i></span></button
+          ><button class="memory" data-memory="2" aria-pressed="false">
+            <span class="memory-num">03</span><b>海图馆街区</b><span class="memory-state">0%</span
+            ><span class="memory-bar"><i></i></span>
+          </button>
+        </div>
+        <div class="target-heading">
+          <h2 id="target-name">钟楼街区</h2>
+          <button id="locate" class="text-button">定位 ↗</button>
+        </div>
+        <div class="requirements">
+          <div id="clear-req"><span>泥沙清理</span><b id="clear-value">0%</b></div>
+          <div id="water-req"><span>积水深度</span><b id="water-value">0.00</b></div>
+        </div>
+        <p id="target-tip">冲洗覆盖街道的泥层，让街区重新显露。</p>
+        <button id="survey" disabled>清理整区至 97%</button>
+        <button id="assist" class="assist-button">连续清理此区</button>
+        <div class="rain-control">
+          <div class="rain-heading">
+            <label for="rain">冲洗水量</label><output id="rain-value" for="rain">80</output
+            ><button data-rain="0">停水</button>
+          </div>
+          <input type="range" id="rain" min="0" max="100" step="1" value="80" aria-label="冲洗水量" />
+        </div>
+        <div class="sim-actions">
+          <button id="play">开始模拟</button><button id="quick-start" class="text-button">开始清理 ↗</button>
+        </div>
+        <details class="advanced">
+          <summary>工具与画质</summary>
+          <div>
+            <button id="eco" aria-pressed="false">省电模式</button><label for="brush-size">作用范围</label
+            ><select id="brush-size">
+              <option value="0.65">小</option>
+              <option value="1" selected>中</option>
+              <option value="1.35">大</option></select
+            ><button id="flow-toggle" aria-pressed="false">显示流向</button>
+          </div>
+        </details>
+      </aside>
+      <div class="scene-note">
+        <p id="instruction">冲洗覆盖街道的泥层，让街区重新显露。</p>
+        <span id="feedback">左键旋转 · 右键平移 · 滚轮缩放</span>
+      </div>
+      <section class="tool-dock" aria-label="地形工具">
+        <button class="tool active" data-tool="view" aria-pressed="true" title="0 · 观察">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="6" />
+            <path d="M12 2v4m0 12v4M2 12h4m12 0h4" /></svg
+          ><span>观察</span></button
+        ><button class="tool" data-tool="rain" aria-pressed="false" title="1 · 冲洗">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 13a4 4 0 0 1 0-8 6 6 0 0 1 11 1 3.5 3.5 0 0 1 .5 7H6m1 3-1 3m6-3-1 3m6-3-1 3" /></svg
+          ><span>冲洗</span></button
+        ><button class="tool" data-tool="channel" aria-pressed="false" title="2 · 清铲">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m14 3 7 7m-4-4L6 17m-3-1 5 5 4-4-5-5-4 4Z" /></svg
+          ><span>清铲</span></button
+        ><button class="tool" data-tool="dam" aria-pressed="false" title="3 · 筑堤">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 20h20M4 20l5-12h6l5 12M9 8V4h6v4M8 13h8" /></svg
+          ><span>筑堤</span></button
+        ><button class="tool" data-tool="pump" aria-pressed="false" title="4 · 抽水">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m-4-4 4 4 4-4M4 17v4h16v-4" /></svg
+          ><span>抽水</span></button
+        ><span class="dock-divider"></span
+        ><button id="undo" class="undo" disabled title="撤销上一次操作 · Ctrl Z">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-6 6 6 6m-6-6h10a7 7 0 0 1 7 7" /></svg
+          ><span>撤销</span>
+        </button>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog id="help" class="help-dialog" aria-labelledby="help-title">
+      <div class="help-top">
+        <div>
+          <span class="micro">操作说明</span>
+          <h2 id="help-title">让末班船找到回港的路</h2>
+        </div>
+        <button id="help-close" class="dialog-close" aria-label="关闭操作说明">×</button>
+      </div>
+      <div class="help-steps">
+        <div>
+          <span>01</span>
+          <h3>选一片街区</h3>
+          <p>选择右侧街区，镜头会对准对应地标。也可以先点“复原预览”，查看清理后的完整样貌。</p>
+        </div>
+        <div>
+          <span>02</span>
+          <h3>冲开泥层</h3>
+          <p>
+            选择“冲洗”或“清铲”，按住拖动移除泥层；石板路、台阶与门口会逐渐显露。“连续清理此区”可以自动清淤和排水。
+          </p>
+        </div>
+        <div>
+          <span>03</span>
+          <h3>最后收尾</h3>
+          <p>
+            清理达到 97%、水深 ≤ 0.10 后，点击“收尾并完成此区”，去除所有余泥。三处完成，即可自由探索整座街区。
+          </p>
+        </div>
+      </div>
+      <div class="manual-tools">
+        <h3>每个工具会做什么</h3>
+        <dl>
+          <dt><kbd>0</kbd> 观察</dt>
+          <dd>左键拖动旋转，右键拖动平移，滚轮缩放。其他工具下按 Alt / Option + 左键，也能旋转。</dd>
+          <dt><kbd>1</kbd> 冲洗</dt>
+          <dd>向鼠标范围内加水，移除泥层。水量越大，清理越快，积水也越多；0 代表停水。</dd>
+          <dt><kbd>2</kbd> 清铲</dt>
+          <dd>直接铲走覆盖街道的泥沙，不会挖坏石板地面。适合不想产生积水时使用。</dd>
+          <dt><kbd>3</kbd> 筑堤</dt>
+          <dd>抬高地面，阻挡或改变水流方向。操作失误可用“撤销”恢复。</dd>
+          <dt><kbd>4</kbd> 抽水</dt>
+          <dd>抽走作用范围内的积水。先点击“停水”，可加快排水；连续清理会自动切换到抽水。</dd>
+        </dl>
+      </div>
+      <div class="help-notes">
+        <span><kbd>Space</kbd> 开始 / 暂停</span><span><kbd>Ctrl Z</kbd> 撤销最近操作</span
+        ><span><kbd>?</kbd> 功能说明</span><span><kbd>Esc</kbd> 关闭弹窗</span>
+      </div>
+      <p class="help-footnote">
+        点击“归航”进入独立放映。拖动进度条回看，按 B 对照清理前后。点击“固定机位”后可以转动镜头。按 M
+        切换泥厚等值线，每条线相隔 0.25
+        个场景单位。进度统计覆盖整片街区，最后收尾会彻底移除该区所有泥沙和积水。已完成的街区受到保护，可通过撤销恢复。复原预览不会消耗进度。刷新页面会重新开始。
+      </p>
+      <div class="help-actions">
+        <button id="help-explore">自由探索</button
+        ><button id="help-start" class="play-button">定位钟楼，开始清理 ↗</button>
+      </div>
+    </dialog>
+    <dialog class="story-dialog" id="story" aria-labelledby="story-title">
+      <article class="story-card">
+        <button class="story-close dialog-close" id="story-close" aria-label="关闭遗址档案">×</button
+        ><span class="micro" id="story-en"></span>
+        <div class="story-sigil">潮</div>
+        <h2 id="story-title"></h2>
+        <div class="story-divider"></div>
+        <p id="story-copy"></p>
+        <div class="story-foot">
+          <span id="story-note"></span><button id="story-next">前往下一处 ↗</button>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="completion" class="completion-dialog" aria-labelledby="completion-title">
+      <span class="micro">归航　 /　 03</span>
+      <h2 id="completion-title">看，红帆！</h2>
+      <p id="completion-copy"></p>
+      <div>
+        <button id="continue">在码头等船 ↗</button
+        ><button id="restart-ending" class="play-button">重新开始</button>
+      </div>
+    </dialog>
+    <div class="loading" id="loading">
+      <span class="loader-ring"></span>
+      <p>正在搭建港口…</p>
+    </div>
+    <noscript
+      ><div style="position: fixed; inset: 0; z-index: 100; background: #081416; color: #dce9dd; padding: 4rem">
+        请启用浏览器 JavaScript 后重新打开作品。
+      </div></noscript
+    >
+    <script>
+      window.addEventListener('error', function (event) {
+        var loader = document.getElementById('loading');
+        if (loader && !loader.classList.contains('done')) {
+          loader.textContent =
+            '场景未能启动。请用 Edge / Chrome 打开完整的单文件 index.html；若仍无法运行，请检查浏览器硬件加速。';
+          var details = document.createElement('small');
+          details.style.cssText = 'max-width:640px;padding:24px;overflow-wrap:anywhere;color:#99b5a8';
+          details.textContent = event.message || '本地资源加载失败';
+          loader.appendChild(details);
+        }
+      });
+    </script>
+    <script defer src="./app.js"></script>
+  </body>
+</html>

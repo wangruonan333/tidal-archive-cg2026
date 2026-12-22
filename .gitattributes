@@ -1,0 +1,9 @@
+# Preserve the bytes of the bundled app and of its inputs across checkouts.
+/app.js -text
+/index.html -text
+/web/** -text
+/src/** -text
+/scripts/** -text
+/tests/** -text
+*.jpg binary
+*.png binary
