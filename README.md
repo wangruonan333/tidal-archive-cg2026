@@ -99,9 +99,6 @@ npm run build
 
 项目使用 Three.js 0.180.0 及随库提供的 OrbitControls、Sky、GTAOPass、RoundedBoxGeometry 等组件。详见 [Three.js 文档](https://threejs.org/docs/) 与 [第三方许可](THIRD_PARTY_NOTICES.md)。
 
-## 团队分工
+[归航版实机截图](docs/homecoming/) · [构建与测试记录](docs/验证记录.md)
 
-- **王若楠**（202400130016）负责程序化建模、清理与积水算法、实时渲染及交互集成。
-- **张馨月**（202400130152）负责功能验收、画面复核、问题记录、汇报编排与现场演示准备。
-
-编程、测试、实机录制与汇报整理使用了 AI 辅助工具。[归航版实机画面](docs/homecoming/)与[原版汇报材料](docs/沉没的街区_项目汇报.pdf)分别保留，当前操作以本页为准。
+本项目在编程、测试、实机录制和文档整理中使用了 AI 辅助工具。
