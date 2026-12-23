@@ -1,29 +1,8 @@
-# GitHub 上传步骤
+# 归航版仓库更新说明
 
-仓库已创建：[https://github.com/wangruonan333/tidal-archive-cg2026](https://github.com/wangruonan333/tidal-archive-cg2026)，当前为 **Private**。仓库内容由本项目整理上传；再次更新可参考下列步骤。若评阅人或队友需要访问，请在 Settings → Collaborators 中邀请其 GitHub 账号。
+本项目同时保留源码与离线成品。提交代码修改时，先运行 `npm ci`、`npm test` 和 `npm run build`，确认根目录的 `app.js` 与 `index.html` 同步更新，再按[验证记录](验证记录.md)检查离线运行。
 
-## 用网页上传（最简单）
-
-1. 登录 GitHub 后进入仓库 `tidal-archive-cg2026`。
-2. 选择 **Add file → Upload files**。
-3. 把解压后的项目包里所有文件和文件夹拖入上传区；确认根目录能看到 `index.html`、`src`、`web`、`scripts`、`docs`、`README.md`、`package.json`、`package-lock.json`。
-4. 提交说明填写 `Add Tidal Archive CG final project`，点击 **Commit changes**。
-5. 仓库首页确认目录、README 和离线作品都已出现。
-
-不要只上传压缩包本身；GitHub 应显示解压后的项目文件树。不要上传 `node_modules`、`.git`、日志、缓存、个人环境路径或工作区临时文件。
-
-## 用 Git 命令上传
-
-在解压后的项目根目录执行（把 URL 换成创建仓库后 GitHub 显示的地址）：
-
-```bash
-git init
-git add .
-git commit -m "Add Tidal Archive CG final project"
-git branch -M main
-git remote add origin https://github.com/wangruonan333/tidal-archive-cg2026.git
-git push -u origin main
-```
-
-项目汇报 PDF 与 PPTX 已放入 `docs/`；演示视频需按汇报脚本实际录制后，再追加到仓库或按课程平台要求单独提交。
-
+- 保留 `src/`、`web/`、`scripts/`、`tests/`、依赖锁文件与许可声明。不要提交 `node_modules/`。
+- 更新截图时将归航版画面放在 `docs/homecoming/`，并检查 README 中的相对链接。
+- 早期汇报和原版截图保留在 `docs/` 与 `docs/screenshots/`。归航版操作见[操作指南](玩法说明.md)。
+- 从 Fork 提交改动时，向[原项目](https://github.com/wangruonan333/tidal-archive-cg2026)的 `main` 分支发起合并请求。

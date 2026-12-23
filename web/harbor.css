@@ -1,0 +1,491 @@
+/* Salt paper, lamp brass and deep water */
+:root {
+  --navy: #0a2231;
+  --brass: #ebc287;
+  --serif: 'STZhongsong', 'Songti SC', 'SimSun', serif;
+  --ink: #163746;
+  --accent: #1a5259;
+  --paper: #f8f4eaf5;
+}
+#cover,
+#cinema {
+  display: none;
+  position: fixed;
+  inset: 0;
+  color: #fff9e8;
+  z-index: 7;
+}
+.arrival #cover,
+.showing #cinema {
+  display: block;
+}
+:is(.arrival, .showing) :is(.appbar, main, #mobile-console, .toast) {
+  display: none !important;
+}
+#cover {
+  background:
+    linear-gradient(90deg, rgba(2, 15, 26, 0.91), rgba(3, 20, 34, 0.72) 26%, transparent 59%),
+    linear-gradient(0deg, #071d3266, transparent 24%);
+  padding: 0 6.3vw;
+}
+.mast,
+#cover footer {
+  position: absolute;
+  letter-spacing: 0.22em;
+  font:
+    500 12px/1.7 Georgia,
+    var(--font);
+  color: #e2cea8;
+}
+.mast {
+  top: 8%;
+  letter-spacing: 0.29em;
+}
+#cover footer {
+  bottom: 7%;
+  letter-spacing: 0.14em;
+  color: #e9e7daae;
+}
+.hero {
+  position: absolute;
+  top: 48%;
+  transform: translateY(-48%);
+}
+.hero h1 {
+  font: 600 clamp(48px, 5.65vw, 108px) / 1.25 var(--serif);
+  letter-spacing: 0.045em;
+  margin: 20px 0 23px -0.04em;
+}
+.hero i {
+  font: 14px var(--font);
+  letter-spacing: 0.36em;
+  color: var(--brass);
+}
+.hero p {
+  font-size: clamp(14px, 1.1vw, 21px);
+  line-height: 2.1;
+  letter-spacing: 0.055em;
+  color: #e2e7e5;
+  margin: 0 0 44px;
+}
+.hero button,
+#cinema button {
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.hero button {
+  font-weight: 500;
+  padding: 15px 23px;
+  font-size: 15px;
+  border-radius: 3px;
+}
+.hero #enter {
+  background: #f2d19c;
+  color: #0c2935;
+  box-shadow: 0 6px 32px #05111e44;
+}
+.hero button:hover,
+#cinema button:hover {
+  filter: brightness(1.15);
+  background: #ffffff22;
+}
+#cinema {
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #01111eee, transparent 32%), linear-gradient(180deg, #02132269, transparent 13%);
+}
+#filmbar,
+#transport {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  left: 5%;
+  right: 5%;
+  gap: 18px;
+  pointer-events: auto;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#filmbar {
+  top: 4%;
+  letter-spacing: 0.12em;
+}
+#filmbar span {
+  margin-right: auto;
+  color: #e7dbbc;
+}
+#cinema button {
+  font-size: 13px;
+  padding: 7px 9px;
+  background: #0a243884;
+  border-radius: 3px;
+}
+#cinema button[aria-pressed='true'] {
+  background: #efd4a4;
+  color: #172f42;
+}
+#transport {
+  bottom: 3.8%;
+}
+#transport input {
+  flex: 1;
+  accent-color: #ffdc9b;
+  cursor: ew-resize;
+  min-width: 40px;
+}
+.filmtext {
+  position: absolute;
+  left: 5.5%;
+  bottom: 11.5%;
+  text-shadow: 0 2px 13px #000;
+}
+.filmtext small {
+  color: #ffe2a8;
+  letter-spacing: 0.21em;
+  font-size: 13px;
+}
+.filmtext h2 {
+  font: 600 clamp(26px, 2.7vw, 56px) / 1.25 var(--serif);
+  margin: 12px 0;
+}
+.filmtext p {
+  font-size: clamp(16px, 1.38vw, 30px);
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+#timecode {
+  min-width: 98px;
+  text-align: right;
+}
+
+#loading {
+  background: #091f30;
+  color: #f0d5a1;
+  z-index: 12;
+}
+.appbar nav,
+.tool-dock,
+.right-rail {
+  border-radius: 6px;
+  box-shadow: 0 10px 30px #0d253422;
+}
+.wordmark,
+.wordmark span,
+.scene-note,
+.scene-note p {
+  color: #fffae9;
+  text-shadow:
+    0 1px 7px #091e2b,
+    0 2px 16px #071e3e;
+}
+.wordmark {
+  font: 700 26px var(--serif);
+}
+.wordmark span {
+  font:
+    10px Georgia,
+    var(--font);
+  letter-spacing: 0.2em;
+}
+.appbar nav,
+.tool-dock {
+  background: #0c2939eb;
+  color: #fbf5df;
+  border: 1px solid #ffedcd40;
+}
+.appbar nav button,
+#lighting,
+.appbar nav #flow-state,
+.tool-dock button,
+.tool-dock .tool span {
+  color: #f9f4df;
+}
+#lighting option {
+  background: #123448;
+  color: #fff;
+}
+.appbar nav button:hover,
+.tool-dock button:hover {
+  background: #eeeeee1a;
+}
+.appbar nav #movie,
+#chart[aria-pressed='true'],
+.appbar nav #sound[aria-pressed='true'] {
+  color: #ffda93;
+}
+.tool-dock .tool.active,
+.tool-dock .tool.active span {
+  background: #edcd93;
+  color: #0d2c3d;
+}
+.dock-divider {
+  background: #fff4;
+}
+.right-rail {
+  border-top: 3px solid #d4af6d;
+}
+.memory.selected,
+.memory.found {
+  background: #efe5ce;
+}
+#survey.ready,
+.play-button,
+.assist-button.working {
+  background: #124755;
+  color: white;
+}
+.memory-bar i {
+  background: #b47c35;
+}
+#assist {
+  font-size: 13px;
+}
+.site-marker.selected span {
+  background: #14394a;
+  border-color: #e3c289;
+}
+.site-marker b {
+  color: white;
+  text-shadow: 0 1px 4px #092137;
+}
+.story-dialog,
+.completion-dialog {
+  background: #fff7e7;
+  border-radius: 4px;
+  border-top: 4px solid #cea95e;
+}
+#story-copy {
+  font: 19px/2 var(--serif);
+  color: #163746;
+}
+#story-title,
+#completion-title {
+  font-family: var(--serif);
+}
+#story-next,
+#continue {
+  background: #103c4b;
+  color: white;
+  border-radius: 4px;
+  padding: 10px;
+}
+.story-sigil {
+  color: #a04728;
+  border-color: #ab5838;
+}
+#eco {
+  background: #e5e8df;
+  padding: 5px 7px;
+  border: 0;
+}
+#eco[aria-pressed='true'] {
+  background: #204355;
+  color: white;
+}
+.charting .scene-note:before {
+  content: '泥厚　薄　▰ ▰ ▰　厚　　 等高距 0.25';
+  display: block;
+  font-size: 14px;
+  color: #fff1b3;
+  margin-bottom: 10px;
+}
+@media (max-width: 1050px) {
+  .appbar nav #flow-state {
+    display: none;
+  }
+  .appbar nav button {
+    padding: 7px 6px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    top: auto;
+    bottom: 11%;
+    transform: none;
+  }
+  .hero h1 {
+    font-size: 42px;
+    margin: 10px 0;
+  }
+  .hero p {
+    font-size: 13px;
+    margin: 0 0 12px;
+  }
+  .hero button {
+    font-size: 13px;
+    padding: 11px 12px;
+  }
+  #cover {
+    background: linear-gradient(0deg, #02192afe 0%, #062337dd 32%, transparent 68%);
+  }
+  .mast {
+    top: 4%;
+  }
+  #cover footer {
+    bottom: 4%;
+    font-size: 10px;
+  }
+  .appbar nav {
+    max-width: calc(100vw - 138px);
+  }
+  .appbar .wordmark {
+    font-size: 17px;
+  }
+  .wordmark span {
+    font-size: 8px;
+  }
+  #filmbar span {
+    display: none;
+  }
+  #filmbar,
+  #transport {
+    gap: 5px;
+  }
+  #cinema button {
+    font-size: 11px;
+  }
+  #filmbar {
+    justify-content: space-between;
+  }
+  .filmtext {
+    max-width: 90vw;
+  }
+  .filmtext p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .filmtext small {
+    font-size: 10px;
+  }
+  #lighting {
+    display: block;
+    font-size: 10px;
+  }
+  #filmbar {
+    top: 2%;
+  }
+}
+@media (max-height: 520px) {
+  .hero {
+    top: 53%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+  .hero h1 {
+    font-size: 38px;
+    margin: 7px 0;
+  }
+  .hero p {
+    margin: 7px 0;
+  }
+  .hero i,
+  #cover footer {
+    display: none;
+  }
+  .filmtext {
+    bottom: 17%;
+  }
+  .filmtext h2 {
+    font-size: 22px;
+    margin: 6px 0;
+  }
+}
+
+#cross {
+  position: fixed;
+  top: 14%;
+  left: 3%;
+  width: min(300px, 27vw);
+  background: #031d2ce6;
+  border: 1px solid #fff3;
+  pointer-events: none;
+  border-radius: 4px;
+  z-index: 7;
+}
+@media (max-width: 760px) {
+  #cross {
+    width: 185px;
+    top: 19%;
+  }
+}
+
+@media (max-width: 600px) {
+  #filmbar {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #cinema button {
+    padding: 7px 5px;
+    font-size: 10px;
+  }
+  #cinema .filmtext {
+    bottom: 13%;
+  }
+  .appbar nav {
+    max-width: calc(100vw - 122px);
+  }
+  .appbar nav button {
+    padding: 5px;
+  }
+  .hero p {
+    letter-spacing: 0;
+  }
+  .hero {
+    right: 4vw;
+  }
+  #cross {
+    top: 22%;
+  }
+  .showing #cross {
+    top: 11%;
+  }
+}
+#back-to-town {
+  display: none;
+}
+.watching #back-to-town {
+  display: block;
+  position: fixed;
+  right: 5%;
+  top: 6%;
+  color: #fff5de;
+  background: #071e30bb;
+  border: 1px solid #ffffff44;
+  padding: 10px 16px;
+  z-index: 6;
+}
+.watching :is(.appbar, main, #mobile-console, .toast) {
+  display: none !important;
+}
+
+.hero #details {
+  display: block;
+  margin-top: 17px;
+  border-top: 1px solid #f3d29960;
+  border-radius: 0;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  padding: 13px 0;
+  color: #f6d6a4;
+}
+.hero #details:hover {
+  color: white;
+  background: none;
+}
+.detail :is(#ab, #lines, #voice) {
+  display: none;
+}
+.detail #cinema {
+  background: linear-gradient(transparent 72%, #021322ba), linear-gradient(#02132255, transparent 11%);
+}
+.detail .filmtext h2 {
+  font-size: clamp(19px, 1.9vw, 38px);
+  margin: 7px 0;
+}
+@media (max-height: 520px) {
+  .hero #details {
+    margin-top: 4px;
+    padding: 7px 0;
+  }
+}
